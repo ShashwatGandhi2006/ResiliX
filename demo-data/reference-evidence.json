@@ -1,0 +1,4355 @@
+{
+  "simulation": {
+    "config": {
+      "nodes": [
+        {
+          "id": "gateway",
+          "name": "API Gateway",
+          "kind": "edge",
+          "latency": 14.0,
+          "replicas": 2,
+          "deps": [
+            "auth",
+            "orders"
+          ]
+        },
+        {
+          "id": "auth",
+          "name": "Identity",
+          "kind": "service",
+          "latency": 22.0,
+          "replicas": 2,
+          "deps": [
+            "database"
+          ]
+        },
+        {
+          "id": "orders",
+          "name": "Order Service",
+          "kind": "service",
+          "latency": 36.0,
+          "replicas": 2,
+          "deps": [
+            "inventory",
+            "payment"
+          ]
+        },
+        {
+          "id": "inventory",
+          "name": "Inventory",
+          "kind": "service",
+          "latency": 27.0,
+          "replicas": 2,
+          "deps": [
+            "database"
+          ]
+        },
+        {
+          "id": "payment",
+          "name": "Payment",
+          "kind": "service",
+          "latency": 45.0,
+          "replicas": 2,
+          "deps": [
+            "database"
+          ]
+        },
+        {
+          "id": "database",
+          "name": "Database",
+          "kind": "storage",
+          "latency": 18.0,
+          "replicas": 2,
+          "deps": []
+        }
+      ],
+      "entry": "gateway",
+      "duration": 60,
+      "rate": 18,
+      "seed": 42,
+      "slo_ms": 350,
+      "strategy": "adaptive",
+      "restart_delay": 5,
+      "fault": {
+        "target": "payment",
+        "kind": "crash",
+        "start": 15,
+        "duration": 25,
+        "severity": 80
+      }
+    },
+    "mode": "deterministic simulation",
+    "metrics": {
+      "requests": 1080,
+      "success": 1080,
+      "failed": 0,
+      "availability": 100.0,
+      "slo_pass_pct": 100.0,
+      "p50": 200.82,
+      "p95": 220.24,
+      "p99": 233.2,
+      "success_p95": 220.24,
+      "recovery_s": 0,
+      "replica_seconds": 720,
+      "fault_availability": 100.0
+    },
+    "timeline": [
+      {
+        "second": 0,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 218.41,
+        "availability": 100.0
+      },
+      {
+        "second": 1,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 212.36,
+        "availability": 100.0
+      },
+      {
+        "second": 2,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 212.05,
+        "availability": 100.0
+      },
+      {
+        "second": 3,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 215.92,
+        "availability": 100.0
+      },
+      {
+        "second": 4,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 223.44,
+        "availability": 100.0
+      },
+      {
+        "second": 5,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 233.62,
+        "availability": 100.0
+      },
+      {
+        "second": 6,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 218.61,
+        "availability": 100.0
+      },
+      {
+        "second": 7,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 220.94,
+        "availability": 100.0
+      },
+      {
+        "second": 8,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 229.18,
+        "availability": 100.0
+      },
+      {
+        "second": 9,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 233.2,
+        "availability": 100.0
+      },
+      {
+        "second": 10,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 228.26,
+        "availability": 100.0
+      },
+      {
+        "second": 11,
+        "offered": 17,
+        "success": 17,
+        "failed": 0,
+        "slo_pass": 17,
+        "p95": 216.06,
+        "availability": 100.0
+      },
+      {
+        "second": 12,
+        "offered": 19,
+        "success": 19,
+        "failed": 0,
+        "slo_pass": 19,
+        "p95": 215.77,
+        "availability": 100.0
+      },
+      {
+        "second": 13,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 219.88,
+        "availability": 100.0
+      },
+      {
+        "second": 14,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 246.29,
+        "availability": 100.0
+      },
+      {
+        "second": 15,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 239.19,
+        "availability": 100.0
+      },
+      {
+        "second": 16,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 234.41,
+        "availability": 100.0
+      },
+      {
+        "second": 17,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 228.34,
+        "availability": 100.0
+      },
+      {
+        "second": 18,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 247.65,
+        "availability": 100.0
+      },
+      {
+        "second": 19,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 239.11,
+        "availability": 100.0
+      },
+      {
+        "second": 20,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 216.29,
+        "availability": 100.0
+      },
+      {
+        "second": 21,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 220.45,
+        "availability": 100.0
+      },
+      {
+        "second": 22,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 222.12,
+        "availability": 100.0
+      },
+      {
+        "second": 23,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 217.47,
+        "availability": 100.0
+      },
+      {
+        "second": 24,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 217.09,
+        "availability": 100.0
+      },
+      {
+        "second": 25,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 211.76,
+        "availability": 100.0
+      },
+      {
+        "second": 26,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 220.13,
+        "availability": 100.0
+      },
+      {
+        "second": 27,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 224.57,
+        "availability": 100.0
+      },
+      {
+        "second": 28,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 232.76,
+        "availability": 100.0
+      },
+      {
+        "second": 29,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 223.44,
+        "availability": 100.0
+      },
+      {
+        "second": 30,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 225.04,
+        "availability": 100.0
+      },
+      {
+        "second": 31,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 219.26,
+        "availability": 100.0
+      },
+      {
+        "second": 32,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 221.04,
+        "availability": 100.0
+      },
+      {
+        "second": 33,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 219.71,
+        "availability": 100.0
+      },
+      {
+        "second": 34,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 217.31,
+        "availability": 100.0
+      },
+      {
+        "second": 35,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 219.07,
+        "availability": 100.0
+      },
+      {
+        "second": 36,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 224.9,
+        "availability": 100.0
+      },
+      {
+        "second": 37,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 216.24,
+        "availability": 100.0
+      },
+      {
+        "second": 38,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 229.34,
+        "availability": 100.0
+      },
+      {
+        "second": 39,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 228.82,
+        "availability": 100.0
+      },
+      {
+        "second": 40,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 224.75,
+        "availability": 100.0
+      },
+      {
+        "second": 41,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 221.2,
+        "availability": 100.0
+      },
+      {
+        "second": 42,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 218.82,
+        "availability": 100.0
+      },
+      {
+        "second": 43,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 211.36,
+        "availability": 100.0
+      },
+      {
+        "second": 44,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 224.18,
+        "availability": 100.0
+      },
+      {
+        "second": 45,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 212.86,
+        "availability": 100.0
+      },
+      {
+        "second": 46,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 213.19,
+        "availability": 100.0
+      },
+      {
+        "second": 47,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 227.51,
+        "availability": 100.0
+      },
+      {
+        "second": 48,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 228.18,
+        "availability": 100.0
+      },
+      {
+        "second": 49,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 216.88,
+        "availability": 100.0
+      },
+      {
+        "second": 50,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 214.62,
+        "availability": 100.0
+      },
+      {
+        "second": 51,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 225.36,
+        "availability": 100.0
+      },
+      {
+        "second": 52,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 216.33,
+        "availability": 100.0
+      },
+      {
+        "second": 53,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 206.91,
+        "availability": 100.0
+      },
+      {
+        "second": 54,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 231.4,
+        "availability": 100.0
+      },
+      {
+        "second": 55,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 221.9,
+        "availability": 100.0
+      },
+      {
+        "second": 56,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 212.99,
+        "availability": 100.0
+      },
+      {
+        "second": 57,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 210.85,
+        "availability": 100.0
+      },
+      {
+        "second": 58,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 247.22,
+        "availability": 100.0
+      },
+      {
+        "second": 59,
+        "offered": 18,
+        "success": 18,
+        "failed": 0,
+        "slo_pass": 18,
+        "p95": 215.91,
+        "availability": 100.0
+      }
+    ],
+    "services": [
+      {
+        "id": "gateway",
+        "name": "API Gateway",
+        "replicas": 2,
+        "calls": 1080,
+        "errors": 0,
+        "retries": 0,
+        "failovers": 0,
+        "breaker_bypass": 0,
+        "avg_queue_ms": 0.0,
+        "busy_ms": 15101,
+        "error_pct": 0.0
+      },
+      {
+        "id": "auth",
+        "name": "Identity",
+        "replicas": 2,
+        "calls": 1080,
+        "errors": 0,
+        "retries": 0,
+        "failovers": 0,
+        "breaker_bypass": 0,
+        "avg_queue_ms": 0.0,
+        "busy_ms": 23680,
+        "error_pct": 0.0
+      },
+      {
+        "id": "orders",
+        "name": "Order Service",
+        "replicas": 2,
+        "calls": 1080,
+        "errors": 0,
+        "retries": 0,
+        "failovers": 0,
+        "breaker_bypass": 0,
+        "avg_queue_ms": 0.0,
+        "busy_ms": 38953,
+        "error_pct": 0.0
+      },
+      {
+        "id": "inventory",
+        "name": "Inventory",
+        "replicas": 2,
+        "calls": 1080,
+        "errors": 0,
+        "retries": 0,
+        "failovers": 0,
+        "breaker_bypass": 0,
+        "avg_queue_ms": 0.0,
+        "busy_ms": 28998,
+        "error_pct": 0.0
+      },
+      {
+        "id": "payment",
+        "name": "Payment",
+        "replicas": 2,
+        "calls": 1080,
+        "errors": 0,
+        "retries": 0,
+        "failovers": 91,
+        "breaker_bypass": 0,
+        "avg_queue_ms": 0.72,
+        "busy_ms": 48690,
+        "error_pct": 0.0
+      },
+      {
+        "id": "database",
+        "name": "Database",
+        "replicas": 2,
+        "calls": 3240,
+        "errors": 0,
+        "retries": 0,
+        "failovers": 0,
+        "breaker_bypass": 0,
+        "avg_queue_ms": 0.85,
+        "busy_ms": 58170,
+        "error_pct": 0.0
+      }
+    ],
+    "events": [
+      {
+        "t": 15.0,
+        "label": "Fault injected",
+        "service": "payment",
+        "detail": "Replica 0 unavailable"
+      },
+      {
+        "t": 20.0,
+        "label": "Restart completed",
+        "service": "payment",
+        "detail": "Modeled replica 0 returns to normal."
+      },
+      {
+        "t": 40.0,
+        "label": "Scheduled fault window ended",
+        "service": "payment",
+        "detail": "Replica had already recovered in adaptive policy."
+      }
+    ],
+    "impact": [
+      {
+        "id": "payment",
+        "hops": 0,
+        "path": [
+          "payment"
+        ]
+      },
+      {
+        "id": "orders",
+        "hops": 1,
+        "path": [
+          "orders",
+          "payment"
+        ]
+      },
+      {
+        "id": "gateway",
+        "hops": 2,
+        "path": [
+          "gateway",
+          "orders",
+          "payment"
+        ]
+      }
+    ],
+    "causes": [],
+    "traces": [
+      {
+        "id": 342,
+        "arrival": 18.957,
+        "latency": 247.65,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 18.957,
+            "latency": 16.07,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 2,
+            "start": 18.973,
+            "latency": 24.31,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 18.997,
+            "latency": 21.57,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 2,
+            "start": 19.019,
+            "latency": 43.01,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 19.062,
+            "latency": 24.12,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 19.086,
+            "latency": 21.57,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 19.132,
+            "latency": 75.43,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 19.183,
+            "latency": 21.57,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 19.205
+      },
+      {
+        "id": 333,
+        "arrival": 18.488,
+        "latency": 247.53,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 18.488,
+            "latency": 13.11,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 18.501,
+            "latency": 26.12,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 18.527,
+            "latency": 20.55,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 18.548,
+            "latency": 42.66,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 18.591,
+            "latency": 26.83,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 18.63,
+            "latency": 33.36,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 18.677,
+            "latency": 64.36,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 18.715,
+            "latency": 20.55,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 18.736
+      },
+      {
+        "id": 1054,
+        "arrival": 58.525,
+        "latency": 247.22,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 58.525,
+            "latency": 13.35,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 58.539,
+            "latency": 23.78,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 58.568,
+            "latency": 24.67,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 58.587,
+            "latency": 42.81,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 58.63,
+            "latency": 32.24,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 58.667,
+            "latency": 24.22,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 1,
+            "start": 58.687,
+            "latency": 53.88,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 58.754,
+            "latency": 32.27,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 58.773
+      },
+      {
+        "id": 1061,
+        "arrival": 58.939,
+        "latency": 246.66,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 58.939,
+            "latency": 15.41,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 58.955,
+            "latency": 25.67,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 58.993,
+            "latency": 32.17,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 2,
+            "start": 59.013,
+            "latency": 37.33,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 59.05,
+            "latency": 32.09,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 59.082,
+            "latency": 19.74,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 59.102,
+            "latency": 52.85,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 59.166,
+            "latency": 31.39,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 59.186
+      },
+      {
+        "id": 270,
+        "arrival": 14.945,
+        "latency": 246.29,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 14.945,
+            "latency": 15.0,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 2,
+            "start": 14.96,
+            "latency": 21.89,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 14.982,
+            "latency": 18.27,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 15.0,
+            "latency": 30.66,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 15.031,
+            "latency": 27.18,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.058,
+            "latency": 18.27,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 15.121,
+            "latency": 96.76,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.173,
+            "latency": 18.27,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 15.191
+      },
+      {
+        "id": 325,
+        "arrival": 18.001,
+        "latency": 240.59,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 2,
+            "start": 18.001,
+            "latency": 12.66,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 2,
+            "start": 18.014,
+            "latency": 23.04,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 18.037,
+            "latency": 21.28,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 2,
+            "start": 18.058,
+            "latency": 35.27,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 18.094,
+            "latency": 23.6,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 18.117,
+            "latency": 21.28,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 18.175,
+            "latency": 82.19,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 18.221,
+            "latency": 21.28,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 18.242
+      },
+      {
+        "id": 275,
+        "arrival": 15.23,
+        "latency": 239.19,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 2,
+            "start": 15.23,
+            "latency": 14.24,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 2,
+            "start": 15.244,
+            "latency": 26.02,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.27,
+            "latency": 19.62,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 2,
+            "start": 15.29,
+            "latency": 38.16,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 15.328,
+            "latency": 26.75,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.354,
+            "latency": 19.62,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 15.397,
+            "latency": 75.17,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.449,
+            "latency": 19.62,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 15.469
+      },
+      {
+        "id": 343,
+        "arrival": 19.001,
+        "latency": 239.11,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 19.001,
+            "latency": 13.72,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 19.015,
+            "latency": 25.14,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 19.04,
+            "latency": 17.25,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 19.057,
+            "latency": 41.02,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 19.098,
+            "latency": 27.64,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 19.126,
+            "latency": 17.25,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 19.183,
+            "latency": 79.86,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 19.223,
+            "latency": 17.25,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 19.24
+      },
+      {
+        "id": 294,
+        "arrival": 16.292,
+        "latency": 234.41,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 16.292,
+            "latency": 15.27,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 16.308,
+            "latency": 22.56,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 16.33,
+            "latency": 18.83,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 2,
+            "start": 16.349,
+            "latency": 30.5,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 16.379,
+            "latency": 22.88,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 16.405,
+            "latency": 21.22,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 16.454,
+            "latency": 84.32,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 16.508,
+            "latency": 18.83,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 16.527
+      },
+      {
+        "id": 95,
+        "arrival": 5.226,
+        "latency": 233.62,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 5.226,
+            "latency": 13.89,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 5.24,
+            "latency": 24.23,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 5.264,
+            "latency": 20.91,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 5.285,
+            "latency": 40.88,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 5.326,
+            "latency": 31.2,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 5.357,
+            "latency": 21.08,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 1,
+            "start": 5.378,
+            "latency": 51.76,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 5.438,
+            "latency": 29.68,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 5.459
+      },
+      {
+        "id": 271,
+        "arrival": 15.045,
+        "latency": 201.88,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 15.045,
+            "latency": 16.69,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 15.062,
+            "latency": 20.3,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.082,
+            "latency": 18.86,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 15.101,
+            "latency": 36.02,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 15.137,
+            "latency": 28.81,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.166,
+            "latency": 18.86,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 15.185,
+            "latency": 43.46,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.228,
+            "latency": 18.86,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 15.247
+      },
+      {
+        "id": 272,
+        "arrival": 15.072,
+        "latency": 218.41,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 15.072,
+            "latency": 13.42,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 15.086,
+            "latency": 21.56,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.107,
+            "latency": 17.8,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 2,
+            "start": 15.125,
+            "latency": 31.6,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 15.157,
+            "latency": 21.86,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.185,
+            "latency": 24.33,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 15.228,
+            "latency": 69.8,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.273,
+            "latency": 18.04,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 15.291
+      },
+      {
+        "id": 273,
+        "arrival": 15.148,
+        "latency": 219.76,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 15.148,
+            "latency": 16.4,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 15.164,
+            "latency": 22.45,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.191,
+            "latency": 22.1,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 15.209,
+            "latency": 38.94,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 15.248,
+            "latency": 25.82,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.29,
+            "latency": 33.63,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 15.307,
+            "latency": 42.67,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.35,
+            "latency": 17.75,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 15.368
+      },
+      {
+        "id": 274,
+        "arrival": 15.219,
+        "latency": 196.3,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 15.219,
+            "latency": 13.99,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 15.233,
+            "latency": 21.42,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.254,
+            "latency": 18.56,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 15.273,
+            "latency": 34.39,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 15.307,
+            "latency": 25.29,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.332,
+            "latency": 18.56,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 15.351,
+            "latency": 45.54,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.397,
+            "latency": 18.56,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 15.415
+      },
+      {
+        "id": 276,
+        "arrival": 15.284,
+        "latency": 226.11,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 15.284,
+            "latency": 12.77,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 15.297,
+            "latency": 20.3,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 15.317,
+            "latency": 14.45,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 15.332,
+            "latency": 32.99,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 15.365,
+            "latency": 27.26,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.392,
+            "latency": 14.45,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 15.449,
+            "latency": 89.44,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 15.496,
+            "latency": 14.45,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 15.51
+      },
+      {
+        "id": 1,
+        "arrival": 0.036,
+        "latency": 200.77,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 0.036,
+            "latency": 14.44,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 0.05,
+            "latency": 19.63,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 0.07,
+            "latency": 17.61,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 0.087,
+            "latency": 34.99,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 0.122,
+            "latency": 29.36,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 0.152,
+            "latency": 17.61,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 1,
+            "start": 0.169,
+            "latency": 49.51,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 0.219,
+            "latency": 17.61,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 0.236
+      },
+      {
+        "id": 2,
+        "arrival": 0.057,
+        "latency": 210.05,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 0.057,
+            "latency": 13.8,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 0.071,
+            "latency": 23.49,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 0.094,
+            "latency": 19.99,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 2,
+            "start": 0.114,
+            "latency": 31.91,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 2,
+            "start": 0.146,
+            "latency": 32.06,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 0.178,
+            "latency": 19.99,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 2,
+            "start": 0.198,
+            "latency": 48.83,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 0.247,
+            "latency": 19.99,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 0.267
+      },
+      {
+        "id": 3,
+        "arrival": 0.126,
+        "latency": 208.3,
+        "ok": true,
+        "reason": "",
+        "steps": [
+          {
+            "service": "gateway",
+            "replica": 1,
+            "start": 0.126,
+            "latency": 13.77,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "auth",
+            "replica": 1,
+            "start": 0.14,
+            "latency": 19.19,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 0.159,
+            "latency": 19.63,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "orders",
+            "replica": 1,
+            "start": 0.179,
+            "latency": 39.5,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "inventory",
+            "replica": 1,
+            "start": 0.218,
+            "latency": 30.56,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 2,
+            "start": 0.249,
+            "latency": 19.63,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "payment",
+            "replica": 1,
+            "start": 0.269,
+            "latency": 46.4,
+            "status": "ok",
+            "reason": ""
+          },
+          {
+            "service": "database",
+            "replica": 1,
+            "start": 0.315,
+            "latency": 19.63,
+            "status": "ok",
+            "reason": ""
+          }
+        ],
+        "complete": 0.335
+      }
+    ],
+    "proof": {
+      "offered_equals_outcomes": true,
+      "cohort_counts_match": true,
+      "all_requests_completed": true,
+      "latency_slo_ms": 350,
+      "recovery_definition": "First 3 consecutive arrival cohorts meeting success and latency SLO; not wall-clock MTTR."
+    },
+    "fault_end_s": 20.0
+  },
+  "comparison": {
+    "results": [
+      {
+        "id": "baseline",
+        "name": "Primary only",
+        "metrics": {
+          "requests": 1080,
+          "success": 629,
+          "failed": 451,
+          "availability": 58.24,
+          "slo_pass_pct": 58.24,
+          "p50": 228.44,
+          "p95": 286.0,
+          "p99": 310.31,
+          "success_p95": 291.7,
+          "recovery_s": 25,
+          "replica_seconds": 360,
+          "fault_availability": 0.67
+        },
+        "timeline": [
+          {
+            "second": 0,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 285.85,
+            "availability": 100.0
+          },
+          {
+            "second": 1,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.77,
+            "availability": 100.0
+          },
+          {
+            "second": 2,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 318.3,
+            "availability": 100.0
+          },
+          {
+            "second": 3,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 295.97,
+            "availability": 100.0
+          },
+          {
+            "second": 4,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.06,
+            "availability": 100.0
+          },
+          {
+            "second": 5,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 311.47,
+            "availability": 100.0
+          },
+          {
+            "second": 6,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 264.8,
+            "availability": 100.0
+          },
+          {
+            "second": 7,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 283.29,
+            "availability": 100.0
+          },
+          {
+            "second": 8,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 291.05,
+            "availability": 100.0
+          },
+          {
+            "second": 9,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 270.21,
+            "availability": 100.0
+          },
+          {
+            "second": 10,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 309.74,
+            "availability": 100.0
+          },
+          {
+            "second": 11,
+            "offered": 17,
+            "success": 17,
+            "failed": 0,
+            "slo_pass": 17,
+            "p95": 326.18,
+            "availability": 100.0
+          },
+          {
+            "second": 12,
+            "offered": 19,
+            "success": 19,
+            "failed": 0,
+            "slo_pass": 19,
+            "p95": 279.13,
+            "availability": 100.0
+          },
+          {
+            "second": 13,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 285.85,
+            "availability": 100.0
+          },
+          {
+            "second": 14,
+            "offered": 18,
+            "success": 14,
+            "failed": 4,
+            "slo_pass": 14,
+            "p95": 306.39,
+            "availability": 77.78
+          },
+          {
+            "second": 15,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 200.0,
+            "availability": 0.0
+          },
+          {
+            "second": 16,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 194.73,
+            "availability": 0.0
+          },
+          {
+            "second": 17,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 209.32,
+            "availability": 0.0
+          },
+          {
+            "second": 18,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 202.0,
+            "availability": 0.0
+          },
+          {
+            "second": 19,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 207.1,
+            "availability": 0.0
+          },
+          {
+            "second": 20,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 199.49,
+            "availability": 0.0
+          },
+          {
+            "second": 21,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 194.95,
+            "availability": 0.0
+          },
+          {
+            "second": 22,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 206.06,
+            "availability": 0.0
+          },
+          {
+            "second": 23,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 203.94,
+            "availability": 0.0
+          },
+          {
+            "second": 24,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 193.32,
+            "availability": 0.0
+          },
+          {
+            "second": 25,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 187.32,
+            "availability": 0.0
+          },
+          {
+            "second": 26,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 195.6,
+            "availability": 0.0
+          },
+          {
+            "second": 27,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 197.76,
+            "availability": 0.0
+          },
+          {
+            "second": 28,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 213.3,
+            "availability": 0.0
+          },
+          {
+            "second": 29,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 200.09,
+            "availability": 0.0
+          },
+          {
+            "second": 30,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 199.53,
+            "availability": 0.0
+          },
+          {
+            "second": 31,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 204.57,
+            "availability": 0.0
+          },
+          {
+            "second": 32,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 208.0,
+            "availability": 0.0
+          },
+          {
+            "second": 33,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 216.92,
+            "availability": 0.0
+          },
+          {
+            "second": 34,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 186.89,
+            "availability": 0.0
+          },
+          {
+            "second": 35,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 202.4,
+            "availability": 0.0
+          },
+          {
+            "second": 36,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 239.95,
+            "availability": 0.0
+          },
+          {
+            "second": 37,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 197.35,
+            "availability": 0.0
+          },
+          {
+            "second": 38,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 198.07,
+            "availability": 0.0
+          },
+          {
+            "second": 39,
+            "offered": 18,
+            "success": 3,
+            "failed": 15,
+            "slo_pass": 3,
+            "p95": 210.84,
+            "availability": 16.67
+          },
+          {
+            "second": 40,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.12,
+            "availability": 100.0
+          },
+          {
+            "second": 41,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 288.18,
+            "availability": 100.0
+          },
+          {
+            "second": 42,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 291.89,
+            "availability": 100.0
+          },
+          {
+            "second": 43,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 299.19,
+            "availability": 100.0
+          },
+          {
+            "second": 44,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 318.24,
+            "availability": 100.0
+          },
+          {
+            "second": 45,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 288.6,
+            "availability": 100.0
+          },
+          {
+            "second": 46,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.92,
+            "availability": 100.0
+          },
+          {
+            "second": 47,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 301.14,
+            "availability": 100.0
+          },
+          {
+            "second": 48,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 327.18,
+            "availability": 100.0
+          },
+          {
+            "second": 49,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 294.07,
+            "availability": 100.0
+          },
+          {
+            "second": 50,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 276.46,
+            "availability": 100.0
+          },
+          {
+            "second": 51,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 260.49,
+            "availability": 100.0
+          },
+          {
+            "second": 52,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 306.44,
+            "availability": 100.0
+          },
+          {
+            "second": 53,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 326.67,
+            "availability": 100.0
+          },
+          {
+            "second": 54,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.0,
+            "availability": 100.0
+          },
+          {
+            "second": 55,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 290.55,
+            "availability": 100.0
+          },
+          {
+            "second": 56,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 282.35,
+            "availability": 100.0
+          },
+          {
+            "second": 57,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 280.61,
+            "availability": 100.0
+          },
+          {
+            "second": 58,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 291.7,
+            "availability": 100.0
+          },
+          {
+            "second": 59,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 286.02,
+            "availability": 100.0
+          }
+        ]
+      },
+      {
+        "id": "retry",
+        "name": "Bounded retry",
+        "metrics": {
+          "requests": 1080,
+          "success": 650,
+          "failed": 430,
+          "availability": 60.19,
+          "slo_pass_pct": 40.28,
+          "p50": 607.59,
+          "p95": 1790.55,
+          "p99": 1810.3,
+          "success_p95": 980.07,
+          "recovery_s": 36,
+          "replica_seconds": 360,
+          "fault_availability": 5.33
+        },
+        "timeline": [
+          {
+            "second": 0,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 285.85,
+            "availability": 100.0
+          },
+          {
+            "second": 1,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.77,
+            "availability": 100.0
+          },
+          {
+            "second": 2,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 318.3,
+            "availability": 100.0
+          },
+          {
+            "second": 3,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 295.97,
+            "availability": 100.0
+          },
+          {
+            "second": 4,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.06,
+            "availability": 100.0
+          },
+          {
+            "second": 5,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 311.47,
+            "availability": 100.0
+          },
+          {
+            "second": 6,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 264.8,
+            "availability": 100.0
+          },
+          {
+            "second": 7,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 283.29,
+            "availability": 100.0
+          },
+          {
+            "second": 8,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 291.05,
+            "availability": 100.0
+          },
+          {
+            "second": 9,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 270.21,
+            "availability": 100.0
+          },
+          {
+            "second": 10,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 309.74,
+            "availability": 100.0
+          },
+          {
+            "second": 11,
+            "offered": 17,
+            "success": 17,
+            "failed": 0,
+            "slo_pass": 17,
+            "p95": 326.18,
+            "availability": 100.0
+          },
+          {
+            "second": 12,
+            "offered": 19,
+            "success": 19,
+            "failed": 0,
+            "slo_pass": 19,
+            "p95": 279.13,
+            "availability": 100.0
+          },
+          {
+            "second": 13,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 285.85,
+            "availability": 100.0
+          },
+          {
+            "second": 14,
+            "offered": 18,
+            "success": 14,
+            "failed": 4,
+            "slo_pass": 14,
+            "p95": 425.44,
+            "availability": 77.78
+          },
+          {
+            "second": 15,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 820.74,
+            "availability": 0.0
+          },
+          {
+            "second": 16,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1168.2,
+            "availability": 0.0
+          },
+          {
+            "second": 17,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1506.9,
+            "availability": 0.0
+          },
+          {
+            "second": 18,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1803.23,
+            "availability": 0.0
+          },
+          {
+            "second": 19,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1798.17,
+            "availability": 0.0
+          },
+          {
+            "second": 20,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1813.1,
+            "availability": 0.0
+          },
+          {
+            "second": 21,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1792.65,
+            "availability": 0.0
+          },
+          {
+            "second": 22,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1793.39,
+            "availability": 0.0
+          },
+          {
+            "second": 23,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1818.49,
+            "availability": 0.0
+          },
+          {
+            "second": 24,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1800.43,
+            "availability": 0.0
+          },
+          {
+            "second": 25,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1789.44,
+            "availability": 0.0
+          },
+          {
+            "second": 26,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1807.77,
+            "availability": 0.0
+          },
+          {
+            "second": 27,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1815.49,
+            "availability": 0.0
+          },
+          {
+            "second": 28,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1810.3,
+            "availability": 0.0
+          },
+          {
+            "second": 29,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1812.1,
+            "availability": 0.0
+          },
+          {
+            "second": 30,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1794.39,
+            "availability": 0.0
+          },
+          {
+            "second": 31,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1795.47,
+            "availability": 0.0
+          },
+          {
+            "second": 32,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1785.01,
+            "availability": 0.0
+          },
+          {
+            "second": 33,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1799.04,
+            "availability": 0.0
+          },
+          {
+            "second": 34,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1806.91,
+            "availability": 0.0
+          },
+          {
+            "second": 35,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1810.61,
+            "availability": 0.0
+          },
+          {
+            "second": 36,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1840.4,
+            "availability": 0.0
+          },
+          {
+            "second": 37,
+            "offered": 18,
+            "success": 0,
+            "failed": 18,
+            "slo_pass": 0,
+            "p95": 1787.22,
+            "availability": 0.0
+          },
+          {
+            "second": 38,
+            "offered": 18,
+            "success": 8,
+            "failed": 10,
+            "slo_pass": 0,
+            "p95": 1844.47,
+            "availability": 44.44
+          },
+          {
+            "second": 39,
+            "offered": 18,
+            "success": 16,
+            "failed": 2,
+            "slo_pass": 0,
+            "p95": 1823.44,
+            "availability": 88.89
+          },
+          {
+            "second": 40,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 1066.11,
+            "availability": 100.0
+          },
+          {
+            "second": 41,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 1007.66,
+            "availability": 100.0
+          },
+          {
+            "second": 42,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 849.62,
+            "availability": 100.0
+          },
+          {
+            "second": 43,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 717.21,
+            "availability": 100.0
+          },
+          {
+            "second": 44,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 680.96,
+            "availability": 100.0
+          },
+          {
+            "second": 45,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 633.56,
+            "availability": 100.0
+          },
+          {
+            "second": 46,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 614.09,
+            "availability": 100.0
+          },
+          {
+            "second": 47,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 540.72,
+            "availability": 100.0
+          },
+          {
+            "second": 48,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 529.07,
+            "availability": 100.0
+          },
+          {
+            "second": 49,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 0,
+            "p95": 442.43,
+            "availability": 100.0
+          },
+          {
+            "second": 50,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 7,
+            "p95": 409.48,
+            "availability": 100.0
+          },
+          {
+            "second": 51,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 296.36,
+            "availability": 100.0
+          },
+          {
+            "second": 52,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 306.44,
+            "availability": 100.0
+          },
+          {
+            "second": 53,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 326.67,
+            "availability": 100.0
+          },
+          {
+            "second": 54,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 281.0,
+            "availability": 100.0
+          },
+          {
+            "second": 55,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 290.55,
+            "availability": 100.0
+          },
+          {
+            "second": 56,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 282.35,
+            "availability": 100.0
+          },
+          {
+            "second": 57,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 280.61,
+            "availability": 100.0
+          },
+          {
+            "second": 58,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 291.7,
+            "availability": 100.0
+          },
+          {
+            "second": 59,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 286.02,
+            "availability": 100.0
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "name": "Replica failover",
+        "metrics": {
+          "requests": 1080,
+          "success": 1080,
+          "failed": 0,
+          "availability": 100.0,
+          "slo_pass_pct": 100.0,
+          "p50": 202.87,
+          "p95": 226.84,
+          "p99": 240.69,
+          "success_p95": 226.84,
+          "recovery_s": 0,
+          "replica_seconds": 720,
+          "fault_availability": 100.0
+        },
+        "timeline": [
+          {
+            "second": 0,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 218.41,
+            "availability": 100.0
+          },
+          {
+            "second": 1,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.36,
+            "availability": 100.0
+          },
+          {
+            "second": 2,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.05,
+            "availability": 100.0
+          },
+          {
+            "second": 3,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 215.92,
+            "availability": 100.0
+          },
+          {
+            "second": 4,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 223.44,
+            "availability": 100.0
+          },
+          {
+            "second": 5,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 233.62,
+            "availability": 100.0
+          },
+          {
+            "second": 6,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 218.61,
+            "availability": 100.0
+          },
+          {
+            "second": 7,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 220.94,
+            "availability": 100.0
+          },
+          {
+            "second": 8,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 229.18,
+            "availability": 100.0
+          },
+          {
+            "second": 9,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 233.2,
+            "availability": 100.0
+          },
+          {
+            "second": 10,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.26,
+            "availability": 100.0
+          },
+          {
+            "second": 11,
+            "offered": 17,
+            "success": 17,
+            "failed": 0,
+            "slo_pass": 17,
+            "p95": 216.06,
+            "availability": 100.0
+          },
+          {
+            "second": 12,
+            "offered": 19,
+            "success": 19,
+            "failed": 0,
+            "slo_pass": 19,
+            "p95": 215.77,
+            "availability": 100.0
+          },
+          {
+            "second": 13,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 219.88,
+            "availability": 100.0
+          },
+          {
+            "second": 14,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 246.29,
+            "availability": 100.0
+          },
+          {
+            "second": 15,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 239.19,
+            "availability": 100.0
+          },
+          {
+            "second": 16,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 234.41,
+            "availability": 100.0
+          },
+          {
+            "second": 17,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.34,
+            "availability": 100.0
+          },
+          {
+            "second": 18,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 247.65,
+            "availability": 100.0
+          },
+          {
+            "second": 19,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 239.11,
+            "availability": 100.0
+          },
+          {
+            "second": 20,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 233.82,
+            "availability": 100.0
+          },
+          {
+            "second": 21,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 239.51,
+            "availability": 100.0
+          },
+          {
+            "second": 22,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 227.02,
+            "availability": 100.0
+          },
+          {
+            "second": 23,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 250.41,
+            "availability": 100.0
+          },
+          {
+            "second": 24,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 231.02,
+            "availability": 100.0
+          },
+          {
+            "second": 25,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 218.11,
+            "availability": 100.0
+          },
+          {
+            "second": 26,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 227.42,
+            "availability": 100.0
+          },
+          {
+            "second": 27,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 229.58,
+            "availability": 100.0
+          },
+          {
+            "second": 28,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 240.69,
+            "availability": 100.0
+          },
+          {
+            "second": 29,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 230.31,
+            "availability": 100.0
+          },
+          {
+            "second": 30,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 238.42,
+            "availability": 100.0
+          },
+          {
+            "second": 31,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 241.75,
+            "availability": 100.0
+          },
+          {
+            "second": 32,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 233.01,
+            "availability": 100.0
+          },
+          {
+            "second": 33,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 246.62,
+            "availability": 100.0
+          },
+          {
+            "second": 34,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 230.13,
+            "availability": 100.0
+          },
+          {
+            "second": 35,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.12,
+            "availability": 100.0
+          },
+          {
+            "second": 36,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 242.45,
+            "availability": 100.0
+          },
+          {
+            "second": 37,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 235.54,
+            "availability": 100.0
+          },
+          {
+            "second": 38,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 229.34,
+            "availability": 100.0
+          },
+          {
+            "second": 39,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 232.58,
+            "availability": 100.0
+          },
+          {
+            "second": 40,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 224.75,
+            "availability": 100.0
+          },
+          {
+            "second": 41,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 221.2,
+            "availability": 100.0
+          },
+          {
+            "second": 42,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 218.82,
+            "availability": 100.0
+          },
+          {
+            "second": 43,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 211.36,
+            "availability": 100.0
+          },
+          {
+            "second": 44,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 224.18,
+            "availability": 100.0
+          },
+          {
+            "second": 45,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.86,
+            "availability": 100.0
+          },
+          {
+            "second": 46,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 213.19,
+            "availability": 100.0
+          },
+          {
+            "second": 47,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 227.51,
+            "availability": 100.0
+          },
+          {
+            "second": 48,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.18,
+            "availability": 100.0
+          },
+          {
+            "second": 49,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 216.88,
+            "availability": 100.0
+          },
+          {
+            "second": 50,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 214.62,
+            "availability": 100.0
+          },
+          {
+            "second": 51,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 225.36,
+            "availability": 100.0
+          },
+          {
+            "second": 52,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 216.33,
+            "availability": 100.0
+          },
+          {
+            "second": 53,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 206.91,
+            "availability": 100.0
+          },
+          {
+            "second": 54,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 231.4,
+            "availability": 100.0
+          },
+          {
+            "second": 55,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 221.9,
+            "availability": 100.0
+          },
+          {
+            "second": 56,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.99,
+            "availability": 100.0
+          },
+          {
+            "second": 57,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 210.85,
+            "availability": 100.0
+          },
+          {
+            "second": 58,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 247.22,
+            "availability": 100.0
+          },
+          {
+            "second": 59,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 215.91,
+            "availability": 100.0
+          }
+        ]
+      },
+      {
+        "id": "adaptive",
+        "name": "Adaptive recovery",
+        "metrics": {
+          "requests": 1080,
+          "success": 1080,
+          "failed": 0,
+          "availability": 100.0,
+          "slo_pass_pct": 100.0,
+          "p50": 200.82,
+          "p95": 220.24,
+          "p99": 233.2,
+          "success_p95": 220.24,
+          "recovery_s": 0,
+          "replica_seconds": 720,
+          "fault_availability": 100.0
+        },
+        "timeline": [
+          {
+            "second": 0,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 218.41,
+            "availability": 100.0
+          },
+          {
+            "second": 1,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.36,
+            "availability": 100.0
+          },
+          {
+            "second": 2,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.05,
+            "availability": 100.0
+          },
+          {
+            "second": 3,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 215.92,
+            "availability": 100.0
+          },
+          {
+            "second": 4,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 223.44,
+            "availability": 100.0
+          },
+          {
+            "second": 5,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 233.62,
+            "availability": 100.0
+          },
+          {
+            "second": 6,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 218.61,
+            "availability": 100.0
+          },
+          {
+            "second": 7,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 220.94,
+            "availability": 100.0
+          },
+          {
+            "second": 8,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 229.18,
+            "availability": 100.0
+          },
+          {
+            "second": 9,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 233.2,
+            "availability": 100.0
+          },
+          {
+            "second": 10,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.26,
+            "availability": 100.0
+          },
+          {
+            "second": 11,
+            "offered": 17,
+            "success": 17,
+            "failed": 0,
+            "slo_pass": 17,
+            "p95": 216.06,
+            "availability": 100.0
+          },
+          {
+            "second": 12,
+            "offered": 19,
+            "success": 19,
+            "failed": 0,
+            "slo_pass": 19,
+            "p95": 215.77,
+            "availability": 100.0
+          },
+          {
+            "second": 13,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 219.88,
+            "availability": 100.0
+          },
+          {
+            "second": 14,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 246.29,
+            "availability": 100.0
+          },
+          {
+            "second": 15,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 239.19,
+            "availability": 100.0
+          },
+          {
+            "second": 16,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 234.41,
+            "availability": 100.0
+          },
+          {
+            "second": 17,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.34,
+            "availability": 100.0
+          },
+          {
+            "second": 18,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 247.65,
+            "availability": 100.0
+          },
+          {
+            "second": 19,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 239.11,
+            "availability": 100.0
+          },
+          {
+            "second": 20,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 216.29,
+            "availability": 100.0
+          },
+          {
+            "second": 21,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 220.45,
+            "availability": 100.0
+          },
+          {
+            "second": 22,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 222.12,
+            "availability": 100.0
+          },
+          {
+            "second": 23,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 217.47,
+            "availability": 100.0
+          },
+          {
+            "second": 24,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 217.09,
+            "availability": 100.0
+          },
+          {
+            "second": 25,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 211.76,
+            "availability": 100.0
+          },
+          {
+            "second": 26,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 220.13,
+            "availability": 100.0
+          },
+          {
+            "second": 27,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 224.57,
+            "availability": 100.0
+          },
+          {
+            "second": 28,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 232.76,
+            "availability": 100.0
+          },
+          {
+            "second": 29,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 223.44,
+            "availability": 100.0
+          },
+          {
+            "second": 30,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 225.04,
+            "availability": 100.0
+          },
+          {
+            "second": 31,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 219.26,
+            "availability": 100.0
+          },
+          {
+            "second": 32,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 221.04,
+            "availability": 100.0
+          },
+          {
+            "second": 33,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 219.71,
+            "availability": 100.0
+          },
+          {
+            "second": 34,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 217.31,
+            "availability": 100.0
+          },
+          {
+            "second": 35,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 219.07,
+            "availability": 100.0
+          },
+          {
+            "second": 36,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 224.9,
+            "availability": 100.0
+          },
+          {
+            "second": 37,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 216.24,
+            "availability": 100.0
+          },
+          {
+            "second": 38,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 229.34,
+            "availability": 100.0
+          },
+          {
+            "second": 39,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.82,
+            "availability": 100.0
+          },
+          {
+            "second": 40,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 224.75,
+            "availability": 100.0
+          },
+          {
+            "second": 41,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 221.2,
+            "availability": 100.0
+          },
+          {
+            "second": 42,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 218.82,
+            "availability": 100.0
+          },
+          {
+            "second": 43,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 211.36,
+            "availability": 100.0
+          },
+          {
+            "second": 44,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 224.18,
+            "availability": 100.0
+          },
+          {
+            "second": 45,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.86,
+            "availability": 100.0
+          },
+          {
+            "second": 46,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 213.19,
+            "availability": 100.0
+          },
+          {
+            "second": 47,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 227.51,
+            "availability": 100.0
+          },
+          {
+            "second": 48,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 228.18,
+            "availability": 100.0
+          },
+          {
+            "second": 49,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 216.88,
+            "availability": 100.0
+          },
+          {
+            "second": 50,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 214.62,
+            "availability": 100.0
+          },
+          {
+            "second": 51,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 225.36,
+            "availability": 100.0
+          },
+          {
+            "second": 52,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 216.33,
+            "availability": 100.0
+          },
+          {
+            "second": 53,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 206.91,
+            "availability": 100.0
+          },
+          {
+            "second": 54,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 231.4,
+            "availability": 100.0
+          },
+          {
+            "second": 55,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 221.9,
+            "availability": 100.0
+          },
+          {
+            "second": 56,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 212.99,
+            "availability": 100.0
+          },
+          {
+            "second": 57,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 210.85,
+            "availability": 100.0
+          },
+          {
+            "second": 58,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 247.22,
+            "availability": 100.0
+          },
+          {
+            "second": 59,
+            "offered": 18,
+            "success": 18,
+            "failed": 0,
+            "slo_pass": 18,
+            "p95": 215.91,
+            "availability": 100.0
+          }
+        ]
+      }
+    ],
+    "recommended": "adaptive",
+    "ranking_rule": "Maximize successful requests within latency SLO, then minimize provisioned replica-seconds, then p95.",
+    "mode": "simulation; identical offered arrivals and seed"
+  }
+}

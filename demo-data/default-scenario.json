@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "id": "gateway",
+      "name": "API Gateway",
+      "kind": "edge",
+      "latency": 14,
+      "replicas": 2,
+      "deps": [
+        "auth",
+        "orders"
+      ]
+    },
+    {
+      "id": "auth",
+      "name": "Identity",
+      "kind": "service",
+      "latency": 22,
+      "replicas": 2,
+      "deps": [
+        "database"
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Order Service",
+      "kind": "service",
+      "latency": 36,
+      "replicas": 2,
+      "deps": [
+        "inventory",
+        "payment"
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory",
+      "kind": "service",
+      "latency": 27,
+      "replicas": 2,
+      "deps": [
+        "database"
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "Payment",
+      "kind": "service",
+      "latency": 45,
+      "replicas": 2,
+      "deps": [
+        "database"
+      ]
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "kind": "storage",
+      "latency": 18,
+      "replicas": 2,
+      "deps": []
+    }
+  ],
+  "entry": "gateway",
+  "duration": 60,
+  "rate": 18,
+  "seed": 42,
+  "slo_ms": 350,
+  "fault": {
+    "target": "payment",
+    "kind": "crash",
+    "start": 15,
+    "duration": 25,
+    "severity": 80
+  },
+  "strategy": "adaptive",
+  "restart_delay": 5
+}

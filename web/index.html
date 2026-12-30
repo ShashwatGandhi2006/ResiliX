@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ResiliX — Reliability Studio</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="logo"><i></i><i></i><i></i></span><span>Resili<span class="lime">X</span><small>RELIABILITY STUDIO</small></span></a>
+  <div class="workspace"><div class="workspace-icon">R</div><div><strong>ResiliX workspace</strong><small>Local engineering lab</small></div><span class="muted">⌄</span></div>
+  <div class="navlabel">OPERATIONS</div>
+  <nav id="nav">
+  <button data-page="overview" class="active"><span class="navicon" aria-hidden="true">◉</span> Command center</button>
+  <button data-page="topology"><span class="navicon" aria-hidden="true">⌘</span> Architecture builder</button>
+  <button data-page="fault"><span class="navicon" aria-hidden="true">ϟ</span> Chaos lab</button>
+  <button data-page="strategies"><span class="navicon" aria-hidden="true">⇄</span> Recovery arena</button>
+  <button data-page="traces"><span class="navicon" aria-hidden="true">≋</span> Trace explorer</button>
+  <button data-page="replay"><span class="navicon" aria-hidden="true">◴</span> Incident replay</button>
+  <div class="navlabel second">VERIFICATION</div>
+  <button data-page="live"><span class="navicon" aria-hidden="true">▣</span> Live proof</button>
+  <button data-page="archive"><span class="navicon" aria-hidden="true">▤</span> Experiments</button>
+  <button data-page="guide"><span class="navicon" aria-hidden="true">◎</span> Methodology</button>
+  </nav>
+  <div class="bottom"><div class="statusline"><span><i class="dot"></i> Local engine</span><span>v1.0</span></div><div class="profile"><div class="avatar">SG</div><div><strong>Shashwat Gandhi</strong><small>Engineering workspace</small></div></div></div>
+</aside>
+<div class="main"><header><div class="crumb">Workspace <span>›</span> <b id="crumb">Command center</b></div><div class="headeractions"><span class="badge"><i class="dot"></i> Local engine</span><button id="export" class="btn ghost">↓ Export evidence</button><button id="save" class="btn">＋ Save experiment</button></div></header><main id="content" aria-live="polite"><div class="loading"><span class="spinner"></span> Initializing reliability engine…</div></main></div>
+</div>
+<dialog id="dialog"><div id="dialogBody"></div></dialog><div id="toast" role="status"></div>
+</body></html>

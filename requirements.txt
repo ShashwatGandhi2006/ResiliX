@@ -1,0 +1,2 @@
+# Core application uses the Python 3.11+ standard library only.
+# Optional browser test: install playwright separately.

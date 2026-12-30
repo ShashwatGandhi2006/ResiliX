@@ -1,0 +1,24 @@
+name: resilix-drill
+services:
+  primary:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["--label", "primary"]
+    ports: ["127.0.0.1:18911:8080"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    cpus: 0.5
+  secondary:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["--label", "secondary"]
+    ports: ["127.0.0.1:18912:8080"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    cpus: 0.5
